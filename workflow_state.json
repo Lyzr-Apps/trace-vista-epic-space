@@ -1,0 +1,62 @@
+{
+  "workflow": {
+    "name": "OpenTelemetry Visualization Tool",
+    "description": "Single-agent workflow for analyzing OpenTelemetry trace spans",
+    "pattern": "single_agent",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Span Analysis Request",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "trace_agent",
+        "type": "Agent",
+        "label": "Trace Analysis Agent",
+        "nodeCategory": "agent",
+        "agent_id": "698d33f5f4c9892497aeaca3"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Analysis Results",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "trace_agent"
+      },
+      {
+        "source": "trace_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": {
+    "trace_analysis_agent": {
+      "agent_id": "698d33f5f4c9892497aeaca3",
+      "name": "Trace Analysis Agent",
+      "type": "text",
+      "description": "Analyzes selected span data to identify performance anomalies, explain error contexts, suggest optimizations, and provide insights about span relationships and dependencies",
+      "provider": "OpenAI",
+      "model": "openai/gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "response_schema_file": "response_schemas/trace_analysis_agent_response.json",
+      "capabilities": {
+        "image_output": false,
+        "voice_output": false,
+        "file_output": false,
+        "knowledge_base": false,
+        "tools": []
+      }
+    }
+  },
+  "knowledge_bases": [],
+  "schedules": [],
+  "created_at": "2026-02-12T00:00:00Z",
+  "updated_at": "2026-02-12T00:00:00Z"
+}

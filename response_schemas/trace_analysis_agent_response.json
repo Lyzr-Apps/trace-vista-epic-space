@@ -1,0 +1,36 @@
+{
+  "agent_name": "Trace Analysis Agent",
+  "agent_id": "698d33f5f4c9892497aeaca3",
+  "description": "Analyzes selected span data to identify performance anomalies, explain error contexts, suggest optimizations, and provide insights about span relationships and dependencies",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "anomaly_detected": "boolean",
+      "anomaly_details": "string",
+      "error_explanation": "string",
+      "performance_insights": [
+        "string"
+      ],
+      "optimization_suggestions": [
+        "string"
+      ],
+      "dependency_analysis": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "anomaly_detected": false,
+      "anomaly_details": "Detailed explanation of any detected anomalies",
+      "error_explanation": "Explanation of error context if span has errors",
+      "performance_insights": [
+        "sample string"
+      ],
+      "optimization_suggestions": [
+        "sample string"
+      ],
+      "dependency_analysis": "Analysis of span relationships and dependencies"
+    }
+  }
+}
